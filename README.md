@@ -1,5 +1,7 @@
 # HireSense AI — End-to-End HR Recruiter Agent
 
+**Live Demo:** https://darjigajendra50-hub.github.io/hiresense-ai-recruiter/
+
 Built for the **SuperKreatives Buildathon** by **Gajendra Darji**.
 
 ## Problem Statement
