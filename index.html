@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HireSense AI — HR Recruiter Agent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-badge">HS</span>
+        <div>
+          <h1>HireSense AI</h1>
+          <p>Smart HR Recruiter Agent • Screen, Rank &amp; Publish</p>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('screener')">1. Resume Screener</button>
+        <button class="tab-btn" onclick="switchTab('jd-generator')">2. JD → Job Post</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: Resume Screener -->
+    <main id="screener" class="tab-content active">
+      <section class="panel-grid">
+        <!-- Left: Job Role & Resumes Input -->
+        <div class="card">
+          <h2>Role &amp; Requirements</h2>
+          <label for="jobTitle">Job Role Title</label>
+          <input type="text" id="jobTitle" placeholder="e.g. Python Developer / Frontend Intern" value="Junior Full-Stack Developer" />
+
+          <label for="jobSkills">Required Skills (comma separated)</label>
+          <input type="text" id="jobSkills" placeholder="e.g. python, javascript, html, css, sql, git" value="python, javascript, html, css, sql, git" />
+
+          <label for="minExp">Minimum Experience (Years)</label>
+          <input type="number" id="minExp" min="0" max="20" value="1" />
+
+          <hr class="divider" />
+
+          <div class="resume-header">
+            <h2>Candidate Resumes</h2>
+            <button type="button" class="btn-secondary" onclick="loadSampleResumes()">Load Sample Batch (5)</button>
+          </div>
+          <p class="hint">Upload <code>.txt</code> files or paste multiple resumes separated by <code>---</code></p>
+          <input type="file" id="fileInput" accept=".txt" multiple onchange="handleFileUpload(event)" />
+          <textarea id="resumesInput" rows="9" placeholder="Name: Aarav Sharma&#10;Experience: 2 years&#10;Skills: Python, JavaScript, HTML, CSS, SQL, Git&#10;Summary: Built web apps using Flask and JS.&#10;---&#10;Name: Priya Verma&#10;..."></textarea>
+
+          <button type="button" class="btn-primary" onclick="analyzeResumes()">Analyze &amp; Rank Candidates</button>
+        </div>
+
+        <!-- Right: Ranked Results -->
+        <div class="card results-card">
+          <div class="results-header">
+            <h2>Ranked Candidates</h2>
+            <span id="candidateCount" class="pill">0 screened</span>
+          </div>
+          <div id="resultsList" class="results-list">
+            <div class="empty-state">
+              <p>Click <strong>"Load Sample Batch (5)"</strong> and then <strong>"Analyze &amp; Rank Candidates"</strong> to see AI screening with clear reasoning.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: JD to Job Post -->
+    <main id="jd-generator" class="tab-content">
+      <section class="panel-grid">
+        <div class="card">
+          <h2>Rough Job Description (JD)</h2>
+          <label for="jdRole">Role Name</label>
+          <input type="text" id="jdRole" value="Junior Full-Stack Developer" placeholder="e.g. Data Analyst Intern" />
+
+          <label for="jdLocation">Work Mode &amp; Location</label>
+          <input type="text" id="jdLocation" value="Remote / Jaipur, India" placeholder="e.g. Hybrid, Bengaluru" />
+
+          <label for="jdRaw">Paste Rough Notes / JD</label>
+          <textarea id="jdRaw" rows="7" placeholder="Paste rough requirements...">We need a junior developer who knows Python, HTML, CSS, JavaScript, and basic SQL. Should be able to build simple dashboards and APIs. 0-2 years experience or strong college projects. Great learning opportunity with mentorship.</textarea>
+
+          <button type="button" class="btn-primary" onclick="generateJobPost()">Generate Ready-to-Publish Post</button>
+        </div>
+
+        <div class="card results-card">
+          <h2>Ready-to-Publish Job Post &amp; Platforms</h2>
+          <div id="jobPostOutput" class="empty-state">
+            <p>Enter a rough JD on the left and click <strong>"Generate Ready-to-Publish Post"</strong>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
